@@ -1,0 +1,104 @@
+ 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Atendimento — Robux VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">ROBUX<span>VIP</span></div>
+    <div class="login-titulo">Painel de Atendimento</div>
+    <div class="login-sub">Digite a senha para acessar</div>
+    <input type="password" id="loginSenha" class="login-input" placeholder="Senha..." onkeydown="if(event.key==='Enter')fazerLogin()">
+    <button class="login-btn" onclick="fazerLogin()"><i class="fas fa-lock"></i> ENTRAR</button>
+    <div class="login-erro" id="loginErro"></div>
+  </div>
+</div>
+
+<!-- PAINEL PRINCIPAL -->
+<div id="painelPrincipal" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">ROBUX<span>VIP</span></div>
+      <div class="sidebar-status">
+        <span class="status-dot"></span> Online
+      </div>
+    </div>
+
+    <div class="sidebar-search">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar conversa..." id="buscaConversa" oninput="filtrarConversas()">
+    </div>
+
+    <div class="sidebar-label">CONVERSAS ATIVAS</div>
+    <div class="conversas-lista" id="conversasLista">
+      <div class="sem-conversas">
+        <i class="fas fa-comment-slash"></i>
+        <span>Nenhuma conversa ainda</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AREA PRINCIPAL -->
+  <div class="chat-area">
+
+    <!-- Tela vazia -->
+    <div class="chat-vazio" id="chatVazio">
+      <i class="fas fa-comments"></i>
+      <h2>Aguardando clientes</h2>
+      <p>Quando alguém iniciar um chat no site,<br>aparecerá aqui em tempo real.</p>
+    </div>
+
+    <!-- Chat ativo -->
+    <div class="chat-ativo" id="chatAtivo" style="display:none;">
+
+      <div class="chat-header-admin">
+        <div class="chat-header-info-admin">
+          <div class="chat-header-nome-admin" id="chatNomeAtivo"></div>
+          <div class="chat-header-detalhe" id="chatDetalheAtivo"></div>
+        </div>
+        <div class="chat-header-acoes">
+          <button class="btn-encerrar" onclick="encerrarConversa()">
+            <i class="fas fa-times"></i> Encerrar
+          </button>
+        </div>
+      </div>
+
+      <div class="chat-msgs-admin" id="chatMsgsAdmin"></div>
+
+      <div class="chat-input-admin-wrap">
+        <textarea
+          class="chat-input-admin"
+          id="chatInputAdmin"
+          placeholder="Digite sua resposta..."
+          rows="1"
+          onkeydown="adminKeyDown(event)"
+          oninput="adminDigitando();autoResizeAdmin(this)"
+        ></textarea>
+        <button class="chat-send-admin" onclick="adminEnviar()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<audio id="notifSom" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
